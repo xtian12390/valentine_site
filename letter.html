@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Valentine Letter</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      text-align: center;
+      padding: 50px;
+      overflow: hidden;
+    }
+    h1 {
+      color: #b3003b;
+      font-size: 3em;
+      margin-bottom: 20px;
+      font-family: 'Great Vibes', cursive;
+    }
+    .envelope {
+      width: 400px;
+      height: 250px;
+      background: #fff;
+      border: 3px solid #b3003b;
+      margin: 50px auto;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.5s;
+      border-radius: 15px;
+      z-index: 2;
+    }
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+    .letter {
+      position: fixed;
+      top: 100%;
+      left: 0;
+      width: 90%;
+      height: 100%;
+      background: #fff;
+      border-top: 5px solid #b3003b;
+      padding: 60px;
+      text-align: left;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2em;
+      line-height: 2;
+      overflow-y: auto;
+      opacity: 0;
+      transition: top 1.5s ease, opacity 1.5s ease;
+      z-index: 1;
+    }
+    .letter.open {
+      top: 0;
+      opacity: 1;
+    }
+    .close-btn {
+      display: block;
+      margin: 60px auto;
+      background: #b3003b;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    
+  </style>
+</head>
+<body>
+  <h1>💌 Your Special Letter 💌</h1>
+  <p>Click the envelope to open your Valentine’s letter.</p>
+
+  <div id="envelope" class="envelope" onclick="openLetter()"></div>
+
+  <!-- Full-screen letter -->
+  <div id="loveLetter" class="letter">
+    <p>
+      This is the first time I’m doing something like this,  
+      but I still want to try because right now this is the only thing I can do for you.  
+      And since I’m already here, 
+      I really want to make something special for you, even though I’m far away.  
+    </p>
+    <p>
+      I remember when we first met—I was so nervous.  
+      Honestly, I thought it might be a scam or some kind of trick.  
+      But then I saw you, and I was like, *“Oh my God, is this real? For real?”*  
+      I didn’t know how to react.  
+      I was shocked when I saw you, thinking, *“Damn, she looks really, really pretty.  
+      How did I even get a girl like this?”*  
+    </p>
+    <p>
+      From that day onward, meeting you, hearing everything about you,  
+      and getting to know you has made me fall in love with you more and more.  
+      Kat, I never wanted to give up on you or stop loving you,  
+      because when I see you, I see myself being with you.  
+      You are my peace, my happiness, the only person I see in my future.  
+    </p>
+    <p>
+      I wouldn’t want to waste that or throw it away, because I love you.  
+      These words may never be enough to show how serious I am about you.  
+      Even though we don’t talk that much, it doesn’t stop me from looking forward to seeing you again.  
+    </p>
+    <p>
+      Mahal, I love you. ❤️  
+    </p>
+
+    <!-- Close button -->
+    <button class="close-btn" onclick="closeLetter()">Close Letter</button>
+    <!-- Button to go to Happy Valentines page -->
+
+  </div>
+  <button class="close-btn" onclick="window.location.href='valentine.html'">
+  Go to Happy Valentine’s Letter
+</button>
+
+
+  <script>
+    function openLetter() {
+      document.getElementById("loveLetter").classList.add("open");
+      document.getElementById("envelope").style.display = "none"; // hide envelope
+    }
+    function closeLetter() {
+      document.getElementById("loveLetter").classList.remove("open");
+      document.getElementById("envelope").style.display = "block"; // show envelope again
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Valentine’s Letter</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      text-align: center;
+      margin: 0;
+      padding: 50px;
+      overflow: hidden;
+    }
+    h1 {
+      color: #b3003b;
+      font-size: 3em;
+      margin-bottom: 20px;
+      font-family: 'Great Vibes', cursive;
+    }
+    .envelope {
+      width: 300px;
+      height: 200px;
+      background: url('envelope.png') no-repeat center/cover; /* Replace with your envelope image */
+      margin: 50px auto;
+      cursor: pointer;
+      transition: transform 0.5s;
+    }
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+    .letter {
+      position: fixed;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      padding: 60px;
+      text-align: left;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2em;
+      line-height: 2;
+      overflow-y: auto;
+      opacity: 0;
+      transition: top 1s ease, opacity 1s ease;
+      z-index: 10;
+    }
+    .letter.open {
+      top: 0;
+      opacity: 1;
+    }
+    .close-btn {
+      display: block;
+      margin: 30px auto;
+      background: #b3003b;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Happy Valentine’s Day 💖</h1>
+  <p>Click the envelope to open your special letter.</p>
+
+  <!-- Envelope image -->
+  <div id="envelope" class="envelope" onclick="openLetter()"></div>
+
+  <!-- Full-screen letter -->
+  <div id="loveLetter" class="letter">
+    <p>
+      Happy Valentine’s Day, my love!  
+      You are the most beautiful part of my life, and I’m so grateful for every moment we share.  
+      Even though distance keeps us apart, my heart is always with you.  
+    </p>
+    <p>
+      I promise to keep loving you endlessly, to cherish you, and to dream of our future together.  
+      You are my happiness, my peace, and my forever Valentine.  
+    </p>
+    <p>
+      Mahal, I love you. ❤️  
+    </p>
+
+    <!-- Close button -->
+    <button class="close-btn" onclick="closeLetter()">Close Letter</button>
+  </div>
+  <!-- Back to Start Button -->
+<button class="close-btn" onclick="window.location.href='index.html'">
+  Back to Start
+</button>
+
+  <script>
+    function openLetter() {
+      document.getElementById("loveLetter").classList.add("open");
+      document.getElementById("envelope").style.display = "none"; // hide envelope
+    }
+    function closeLetter() {
+      document.getElementById("loveLetter").classList.remove("open");
+      document.getElementById("envelope").style.display = "block"; // show envelope again
+    }
+  </script>
+</body>
+</html>
